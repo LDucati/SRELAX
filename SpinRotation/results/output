@@ -1,0 +1,81 @@
+ SRELAX - Spin Relaxation program
+ Parallel execution with number of threads:  20
+ ***************************** 
+ OUTPUT OF PROGRAM SPIN_RELAX  
+ ***************************** 
+
+ This program computes relaxation times and 
+ related quantities for the following mechanisms:
+ (i)   Dipolar (equal nuclei), 
+ (ii)  Quadrupolar, 
+ (iii) Spin-Rotation.
+
+ Definition of the coordinate system fixed to the molecule:
+ --------------------------------------------------------- 
+ z-axis: vec{k} propto            vec{atom   2} -vec{atom   1}
+ y-axis: vec{j} propto  vec{k} x (vec{atom   3} -vec{atom   1})
+ x-axis: vec{i} =       vec{k} x  vec{j}
+
+ Principal components of the SR tensor (kHz):     16.49500    16.49500    -1.87500
+
+ Number of molecules to sample when computing angular velocities, 
+ correlation functions, and SR rate:   100
+
+ The Spin-Rotation mechanism was implemented assuming the extreme-narrowing condition 
+ (rapid motion regime); therefore, B_0 is set to zero.
+
+ => Proton Larmor frequency not found in input file: setting it to zero.
+    As the Larmor frequency will be zero, this calculation implies the Extreme Narrowing Regime.
+
+ Reading Tinker trajectory file: methane.arc
+
+ ------------------------------------------------------------------------------------- 
+ Spin-Rotation relaxation will be calculated for the following atoms in each molecule: 
+ atom type = H , atom number =    2
+ ------------------------------------------------------------------------------------- 
+ Start sampling trajectories at time (ps) :         0.00000 (      1-th frame)
+ Stop  sampling trajectories at time (ps) :         0.90000 (     91-th frame)
+ Trajectory duration (ps)                 :         0.90000
+ Trajectory step (ps)                     :         0.01000
+ Number of frames of the current job      :              91
+ Sampling frequency                       : (every    1 frames)
+
+ Moving the CoM of each molecule, in each frame, to the origin.
+
+ Note: The number of frames has been reduced by one (the first one was discarded)
+       so that atomic velocities could be estimated.
+
+
+ ------------------------------------------- 
+ Spin-Rotation Variance and Correlation Time 
+ --------------------------------------------
+  i      <J_i^2>/a.u.          tau_i/ps
+  x       0.83346E+01           0.08951
+  y       0.88947E+01           0.13686
+  z       0.75521E+01           0.15724
+
+ -------------------------- 
+ Relaxation Times and Rates 
+ -------------------------- 
+ T1 (ms) :     70573.344
+ T2 (ms) :     70573.344
+ R1 (Hz) :       0.01417
+ R2 (Hz) :       0.01417
+
+ ----------------------- 
+ Nuclear spin properties 
+ ------------------------ 
+ Nuclear spin quantum number:                 0.5
+ External magnetic field (T):              0.0000
+ Magnetogyric ratio (MHz/T):              42.5775
+ Magnetogyric ratio (rad/(T*s)):       0.2675E+09
+ Larmor frequency (MHz):                   0.0000
+ Larmor angular frequency (rad/s):     0.0000E+00
+
+ Host name     : debian                                  
+ Date and time : Wed Dec  2 13:40:56 2026
+
+ *********************** 
+ End of all calculations 
+ *********************** 
+

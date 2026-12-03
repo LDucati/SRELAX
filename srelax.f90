@@ -396,7 +396,7 @@ real(8)    :: ProtonFq=0.d0, Hspin, gammaH
 ! Initializing some input vars
 nQNUC=0; splframes=0; nframes=0; MDstartProd=0; MDendProd=0; MDsampleFreq=0
 limtime=0.d0; Ispin=0.d0; Qmom=0.d0; timestep=0.d0; splstep=0.d0; B0ext=0.d0; gammaI=0.d0; 
-MDdt=0.d0; MDtrajfile=""; MDvelfile=""; MolAtm=0; Rmax=1.d0; Lbox=0.d0
+MDdt=0.d0; MDtrajfile=""; MDvelfile=""; MolAtm=0; Rmax=0.d0; Lbox=0.d0
 ORCA=.FALSE.; DYNPY=.FALSE.; ACF_ENSAV=.FALSE.; LTIME=.FALSE.; ACF_AVG=.FALSE.; PrintSD=.FALSE.; GMX=.FALSE.; EQRelax=.FALSE.
 MSD_COM=.FALSE.; CP2K=.FALSE.; DRELAX=.FALSE.; NoInterACF=.FALSE.; UNWRAPMD=.FALSE.; DEcoef=0.d0; HwangFreed=.FALSE.;
 etaCoef=0.d0; Temper=0.d0; TauInf=0.d0; fft_size=0; SaveR1R2=.FALSE.; WK_divbyN=.FALSE.; RDDACF=.FALSE.;
@@ -881,12 +881,16 @@ do while (fft_size.lt.2*nframes)
    fft_size=fft_size*2
 enddo
 
-if ( .NOT.Isotp ) call ERRMSG(0," Missing input option: '.Isotope' ")
+if ( .not.Isotp .and. .not.MSD_COM ) call ERRMSG(0," Missing input option: '.Isotope' ")
 if ( RACF ) return
 
 if (EQRelax .and. nQNUC == 0 ) call ERRMSG(0," Missing input option: '.EquivNuclei' ")
 if (nframes == 0 )     call ERRMSG(0," Missing input option: '.frames' ")
 if (timestep == 0.d0 ) call ERRMSG(0," Missing input option: '.timestep' ")
+
+! .Molecule is need for DD or SR mechanisms
+if ( (DRELAX .or. SR_RELAX) .and. MolAtm == 0 ) &
+   call ERRMSG(0," Missing input option: '.Molecule' ")
 
 ! Consistency check between the atoms selected with the "*" flag and the specified isotope.
 if ((DRELAX .or. SR_RELAX) .and. IspinSymbol.ne.Asymbol) then
@@ -895,6 +899,7 @@ if ((DRELAX .or. SR_RELAX) .and. IspinSymbol.ne.Asymbol) then
    call ERRMSG(0," SUBROUTINE read_input")
 endif
 if (DRELAX) then
+   if (Rmax .eq. 0.d0) Rmax = Lbox
    write(*,'(A,F10.4,A)') &
    " Cutoff distance for the intermolecular interaction of a pair of spins:",Rmax*10.d0," angstrom"
    if (Lbox.eq.0.d0) call ERRMSG(0," Missing input option: '.LBOX' ")
@@ -1378,6 +1383,7 @@ do nuc=1,nQNUC
 !      call FOUR1(Rdata,zpad,ISIGN)
       call DFourierT(Rdata,zpad,ISIGN)
 
+
 ! Re[ ACF2m(am,n) ]:
 ! n = 0 (tau =    0)
 ! n = 1 (tau =   dt)
@@ -1395,15 +1401,15 @@ do nuc=1,nQNUC
          denon = DBLE(nframes)
          do frm=1,nframes
             odd = 2*frm-1
-            ACFre(mcom,frm) = Rdata(odd)  /denon
-            ACFim(mcom,frm) = Rdata(odd+1)/denon
+            ACFre(am,frm) = Rdata(odd)  /denon
+            ACFim(am,frm) = Rdata(odd+1)/denon
          end do
       else
          do frm=1,nframes
             odd = 2*frm-1
             denon = DBLE(nframes-frm+1)
-            ACFre(mcom,frm) = Rdata(odd)  /denon
-            ACFim(mcom,frm) = Rdata(odd+1)/denon
+            ACFre(am,frm) = Rdata(odd)  /denon
+            ACFim(am,frm) = Rdata(odd+1)/denon
          end do
       endif
    end do
@@ -1622,7 +1628,7 @@ do mcom = 1, maxmcom
    else
       do frm = 1, npts
          cs = cos(real(mvec(mcom), kind=8) * w0 * Xspl(frm) * 1.0d-12)
-         Fspl(frm) = ACFre(mcom, frm) * cs
+         Fspl(frm) = ACFre(mcom, frm) * cs 
       end do
       call y2spline(Xspl, Fspl, npts, y2)
       call simpson(SplineExtfunc, npts, Xspl, Fspl, y2, Xspl(1), Xspl(npts), SINT)

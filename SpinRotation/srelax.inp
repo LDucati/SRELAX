@@ -1,0 +1,53 @@
+! ***************
+! TRAJECTORY FILE: ('.CP2K' or '.GROMACS' or '.Tinker')
+! ***************
+! start_prod:  number of the first frame to be read
+! end_prod:    last "frame" to be read
+! sample_freq: frame sampling frequency
+! timestep:    time step between consecutive frames in the trajectory file
+! Reading order: start_prod end_prod sample_freq timestep filename
+.Tinker 
+1 91 1 0.01 methane.arc
+
+! ***************************************
+! Defining the molecule: (.Molecule flag)
+!
+! The atomic symbols in the order they occur within the trajectory file.
+! An asterisk after the element symbol indicates that it will contribute to
+! the dipolar relaxation mechanism. The isotope corresponding to this/these
+! atoms is defined using the ".Isotope" option below.
+! Notice: Only dipolar relaxation of like nuclei (same isotope) is available
+! in the current implementation.
+.Molecule
+C H* H H H
+
+! In the SR mechanism, it is necessary to define a fixed reference frame within 
+! the molecule. It is also required that the inertia tensor be diagonal in this 
+! reference frame.
+! 
+! The first line after '.MolFrame' specifies which atoms are to be used to define the z-axis. 
+! In this example, the z-axis will be parallel to the vector: 
+! vec{k} = vec{H1} - vec{C}, where vec{H1} and vec{C} represent the positions of 
+! hydrogen 1 and carbon, respectively. 
+! The second line defines the vector used to establish the y-axis; in this case, 
+! vec{j} = vec{k} x (vec{H2} -vec{C}). 
+! Finally, the x-axis is defined as: vec{i} = vec{k} x vec{j}.
+! The atom number "0" is reserved for the molecular center of mass.
+.MolFrame
+2 1  
+3 1
+
+! Principal components of SR tensor in the molecule-fixed coordinate system.
+! Current values are for 1H in free methane. Units are kHz
+.SpinRotTensor
+16.495 16.495 -1.875
+
+! Number of molecules to sample when computing angular velocities, correlation functions, and SR rate. 
+! Can be up to total number of molecules in the system but may be reduced for performance.
+.SR_nmol
+100
+
+! Atomic mass (A) plus Atom symbol
+.Isotope
+1H
+

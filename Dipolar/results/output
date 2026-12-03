@@ -1,0 +1,129 @@
+ SRELAX - Spin Relaxation program
+ Parallel execution with number of threads:  20
+ ***************************** 
+ OUTPUT OF PROGRAM SPIN_RELAX  
+ ***************************** 
+
+ This program computes relaxation times and 
+ related quantities for the following mechanisms:
+ (i)   Dipolar (equal nuclei), 
+ (ii)  Quadrupolar, 
+ (iii) Spin-Rotation.
+
+ This job will compute properties related to the (direct) dipolar interaction mechanism.
+
+ Edge length of the (cubic) simulation box:   12.41700 angstrom
+
+ => Proton Larmor frequency not found in input file: setting it to zero.
+    As the Larmor frequency will be zero, this calculation implies the Extreme Narrowing Regime.
+
+ Cutoff distance for the intermolecular interaction of a pair of spins:    7.9377 angstrom
+ Reading CP2K trajectory file: WATER-pos-1.xyz
+
+ ------------------------------------------------------------------------------- 
+ Dipolar relaxation will be calculated for the following atoms in each molecule: 
+ atom type = H , atom number =    2   3
+ ------------------------------------------------------------------------------- 
+ Start sampling trajectories at time (ps) :         1.98000 (    100-th frame)
+ Stop  sampling trajectories at time (ps) :        19.98000 (   1000-th frame)
+ Trajectory duration (ps)                 :        18.00000
+ Trajectory step (ps)                     :         0.20000
+ Number of frames of the current job      :              91
+ Sampling frequency                       : (every   10 frames)
+
+ Computing F^ij_m(t) of the dipolar interaction and the corresponding autocorrelation functions
+
+ Autocorrelation functions computed using the Wiener-Khinchin Theorem 
+
+ ---------------------------------------------------- 
+ Dipolar relaxation from INTRA-molecular interactions 
+ ---------------------------------------------------- 
+
+ @ Intramolecular Dipolar ACFs
+   Number of molecules:    64
+   Total number of interacting pairs:       64
+
+ Option Force Isotropy is on! 
+
+ ------------------------------------- 
+ Dipolar Variance and Correlation Time 
+ --------------------------------------
+  m      <Fij^2>/a0^6            tau/ps
+  0       0.29219E-03           2.24373
+  1       0.29219E-03           2.24373
+  2       0.29219E-03           2.24373
+
+ -------------------------- 
+ Relaxation Times and Rates 
+ -------------------------- 
+ T1 (ms) :      7840.085
+ T2 (ms) :      7840.085
+ R1 (Hz) :       0.12755
+ R2 (Hz) :       0.12755
+
+ ---------------------------------------------------- 
+ Dipolar relaxation from INTER-molecular interactions 
+ ---------------------------------------------------- 
+
+ @ Intermolecular Dipolar ACFs
+   Total number of molecules:    64
+   Total number of interacting pairs:    16128
+   ACFs will be computed for ALL       8064 intermolecular pairs
+
+ Option Force Isotropy is on! 
+
+ ------------------------------------- 
+ Dipolar Variance and Correlation Time 
+ --------------------------------------
+  m      <Fij^2>/a0^6            tau/ps
+  0       0.17639E-03           2.60865
+  1       0.17639E-03           2.60865
+  2       0.17639E-03           2.60865
+
+ -------------------------- 
+ Relaxation Times and Rates 
+ -------------------------- 
+ T1 (ms) :     11170.089
+ T2 (ms) :     11170.089
+ R1 (Hz) :       0.08952
+ R2 (Hz) :       0.08952
+
+ ---------------------------------------------------------------- 
+ Dipolar relaxation from ALL (inter+intra)-molecular interactions 
+ ---------------------------------------------------------------- 
+
+ Option Force Isotropy is on! 
+
+ ------------------------------------- 
+ Dipolar Variance and Correlation Time 
+ --------------------------------------
+  m      <Fij^2>/a0^6            tau/ps
+  0       0.46858E-03           2.38110
+  1       0.46858E-03           2.38110
+  2       0.46858E-03           2.38110
+
+ -------------------------- 
+ Relaxation Times and Rates 
+ -------------------------- 
+ T1 (ms) :      4606.715
+ T2 (ms) :      4606.715
+ R1 (Hz) :       0.21707
+ R2 (Hz) :       0.21707
+
+ ----------------------- 
+ Nuclear spin properties 
+ ------------------------ 
+ Nuclear spin quantum number:                 0.5
+ External magnetic field (T):              0.0000
+ Magnetogyric ratio (MHz/T):              42.5775
+ Magnetogyric ratio (rad/(T*s)):       0.2675E+09
+ Larmor frequency (MHz):                   0.0000
+ Larmor angular frequency (rad/s):     0.0000E+00
+
+ Host name     : debian                                  
+ Date and time : Tue Dec  1 16:05:19 2026
+
+ *********************** 
+ End of all calculations 
+ *********************** 
+

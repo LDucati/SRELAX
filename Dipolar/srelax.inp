@@ -1,0 +1,50 @@
+! All pairs of atoms will be considered in the intermolecular interactions. 
+! By default, only one atom from each molecule, chosen at random, is used.
+AllInterPairs
+
+! Replace the ACF components with their mean value
+ForceIsotropy
+
+! Enabling the calculation of dipolar relaxation properties
+DD_RELAX
+
+! ***************
+! TRAJECTORY FILE: ('.CP2K' or '.GROMACS' or '.Tinker')
+! ***************
+! start_prod:  number of the first frame to be read
+! end_prod:    last "frame" to be read
+! sample_freq: frame sampling frequency
+! timestep:    time step between consecutive frames in the trajectory file
+! Reading order: start_prod end_prod sample_freq timestep filename
+.CP2K
+100 1000 10 0.02 WATER-pos-1.xyz  
+
+! Intermolecular interactions with distances greater than the value reported 
+! here (in angstroms) are considered null.
+.Rij_max
+7.93766 ! = 15 a_0
+
+! Box size (angstrom)
+.LBOX
+12.417
+
+! ***************************************
+! Defining the molecule: (.Molecule flag)
+! 
+! The atomic symbols in the order they occur within the trajectory file.
+! An asterisk after the element symbol indicates that it will contribute to 
+! the dipolar relaxation mechanism. The isotope corresponding to this/these
+! atoms is defined using the ".Isotope" option below.  
+! Notice: Only dipolar relaxation of like nuclei (same isotope) is available
+! in the current implementation.
+.Molecule
+O H* H*
+
+! Atomic mass (A) plus Atom symbol
+.Isotope
+1H
+
+! Larmor frequency of the proton (MHz)
+.Proton_Frequency
+0
+
