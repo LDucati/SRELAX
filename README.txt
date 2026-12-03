@@ -1,3 +1,7 @@
+The SRELAX program emerged as a further development of the Python code dynpy 
+(https://github.com/jautschbach/dynpy) 
+to produce the same results in less processing time. As this is an active 
+project, there are plans to incorporate new features not available in dynpy. 
 
 The SRELAX program was written in the Fortran 90 language and consists of a 
 single source code file: srelax.f90
@@ -39,6 +43,11 @@ To run the code, simply type:
 
 % ./srelax.x 
 
+If results using this code are published, please cite:
+L. N. Vidal,   L. C. Ducati, and   J. Autschbach, 
+“Ab Initio Molecular Dynamics Study of Quadrupolar Spin Relaxation in an Ionic Liquid,” 
+Journal of Computational Chemistry  47, no. 3 (2026): e70311, 
+https://doi.org/10.1002/jcc.70311.
 
 Please let me know if you experience any problems:
 
